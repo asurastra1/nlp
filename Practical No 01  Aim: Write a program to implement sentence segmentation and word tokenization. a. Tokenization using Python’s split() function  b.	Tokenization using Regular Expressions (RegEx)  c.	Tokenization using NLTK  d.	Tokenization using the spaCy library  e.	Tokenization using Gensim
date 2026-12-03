@@ -1,0 +1,159 @@
+Practical No 01 
+Aim: Write a program to implement sentence segmentation and word tokenization. a. Tokenization using Python’s split() function 
+b.	Tokenization using Regular Expressions (RegEx) 
+c.	Tokenization using NLTK 
+d.	Tokenization using the spaCy library 
+e.	Tokenization using Gensim 
+
+
+Word Tokenization
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+tokens = text.split()
+print(tokens)
+
+
+
+2. Sentence Tokenization
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+sentences = text.split(". ")
+
+print(sentences)
+
+
+
+b. Tokenization using Regular Expressions (RegEx)
+1. Word Tokenization
+
+import re
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+tokens = re.findall(r"\b[\w']+\b", text)
+
+print(tokens)
+
+
+
+
+2. Sentence Tokenization
+
+import re
+
+text = """Founded in 2002. SpaceX’s mission is to enable humans to become a spacefaring civilization. And a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+sentences = re.split(r'(?<=[.!?])\s+', text)
+
+print(sentences)
+
+
+
+
+
+
+c. Tokenization using NLTK
+1. Word Tokenization
+
+import nltk
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+
+from nltk.tokenize import word_tokenize
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+tokens = word_tokenize(text)
+
+print(tokens)
+
+
+2. Sentence Tokenization
+
+import nltk
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+
+from nltk.tokenize import sent_tokenize
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+sentences = sent_tokenize(text)
+
+print(sentences)
+
+
+
+d. Tokenization using spaCy Library
+1. Word Tokenization
+
+
+from spacy.lang.en import English
+
+nlp = English()
+
+text = """Founded in 2002, U.S.A. SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+my_doc = nlp(text)
+
+token_list = []
+
+for token in my_doc:
+    token_list.append(token.text)
+
+print(token_list)
+
+
+
+
+
+2. Sentence Tokenization
+
+import spacy
+
+nlp = spacy.load("en_core_web_sm")
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+doc = nlp(text)
+
+for sent in doc.sents:
+    print(sent.text)
+
+
+
+
+e. Tokenization using Gensim
+1. Word Tokenization
+
+
+from gensim.utils import tokenize
+
+text = """Founded in 2002, SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+tokens = list(tokenize(text))
+
+print(tokens)
+
+
+
+
+2. Sentence Tokenization
+
+import spacy
+
+nlp = spacy.blank("en")
+
+nlp.add_pipe("sentencizer")
+
+text = """Founded in 2002. SpaceX’s mission is to enable humans to become a spacefaring civilization and a multi-planet species by building a self-sustaining city on Mars. In 2008, SpaceX’s Falcon 1 became the first privately developed liquid-fuel launch vehicle to orbit the Earth."""
+
+doc = nlp(text)
+
+result = [sent.text for sent in doc.sents]
+
+print(result)
