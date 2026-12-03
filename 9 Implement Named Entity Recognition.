@@ -1,0 +1,27 @@
+
+Practical No. 09
+Aim: Write a program to Implement Named Entity Recognition.
+
+import spacy
+
+nlp = spacy.load("en_core_web_sm")
+
+text = """
+Sundar Pichai is the CEO of Google.
+Google is headquartered in California.
+He visited London in January 2025.
+"""
+
+doc = nlp(text)
+
+print("Named Entity Recognition:")
+print("-" * 50)
+
+for entity in doc.ents:
+    print(f"Entity: {entity.text:25} Type: {entity.label_}")
+
+print("\nEntity Label Descriptions:")
+
+for label in set(entity.label_ for entity in doc.ents):
+    print(f"{label}: {spacy.explain(label)}")
+
