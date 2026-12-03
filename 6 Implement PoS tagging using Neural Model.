@@ -1,0 +1,22 @@
+Practical No. 06 
+Aim: Write a program to Implement PoS tagging using Neural Model.
+
+
+import spacy
+
+nlp = spacy.load("en_core_web_sm")
+
+text = "The intelligent student is studying Natural Language Processing."
+
+doc = nlp(text)
+
+print("Word\t\tPOS\t\tDetailed Tag")
+print("-" * 50)
+
+for token in doc:
+    print(
+        f"{token.text:15} "
+        f"{token.pos_:10} "
+        f"{token.tag_}"
+    )
+
