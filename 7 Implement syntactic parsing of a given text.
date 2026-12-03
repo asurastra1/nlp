@@ -1,0 +1,38 @@
+Practical No. 07
+Aim: Write a program to Implement syntactic parsing of a given text.
+
+import nltk
+from nltk import CFG
+from nltk.parse import ChartParser
+
+grammar = CFG.fromstring("""
+    S -> NP VP
+    NP -> Det N
+    NP -> Det Adj N
+    VP -> V NP
+    VP -> V
+    Det -> 'the' | 'a'
+    Adj -> 'young'
+    N -> 'boy' | 'girl' | 'dog' | 'ball'
+    V -> 'sees' | 'runs' | 'likes'
+""")
+
+parser = ChartParser(grammar)
+
+sentence = "the young boy sees a dog"
+
+tokens = sentence.lower().split()
+
+print("Input Sentence:", sentence)
+
+print("\nSyntactic Parse Tree(s):")
+
+trees = list(parser.parse(tokens))
+
+if trees:
+    for tree in trees:
+        tree.pretty_print()
+        print("Tree representation:", tree)
+else:
+    print("No parse found. The sentence may not match the grammar.")
+
