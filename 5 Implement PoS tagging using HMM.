@@ -1,0 +1,43 @@
+Practical No. 05 
+Aim: Write a program to Implement PoS tagging using HMM.
+
+import nltk
+
+from nltk.corpus import brown
+from nltk.tag import HiddenMarkovModelTrainer
+from nltk.tokenize import word_tokenize
+
+nltk.download('brown')
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('universal_tagset')
+
+tagged_sentences = brown.tagged_sents(
+    categories="news",
+    tagset="universal"
+)
+
+split_index = int(0.8 * len(tagged_sentences))
+
+train_data = tagged_sentences[:split_index]
+test_data = tagged_sentences[split_index:]
+
+trainer = HiddenMarkovModelTrainer()
+
+hmm_tagger = trainer.train_supervised(train_data)
+
+text = "The students are learning Python"
+
+words = word_tokenize(text)
+
+tagged_words = hmm_tagger.tag(words)
+
+print("HMM POS Tagging:")
+
+for word, tag in tagged_words:
+    print(f"{word:15} {tag}")
+
+accuracy = hmm_tagger.evaluate(test_data)
+
+print("\nHMM Tagging Accuracy:", round(accuracy, 4))
+
