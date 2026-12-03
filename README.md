@@ -1,2 +1,2 @@
 # nlp
-all the best bro
+good luck bro
