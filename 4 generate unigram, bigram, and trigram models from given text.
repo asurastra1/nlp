@@ -1,0 +1,105 @@
+Practical No 04 
+Aim : Write a program to generate unigram, bigram, and trigram models from given text. 
+
+from collections import Counter, defaultdict
+
+def build_ngram_models(text):
+
+    # Preprocess: lowercase and split into words
+    words = text.lower().split()
+
+    # Initialize models
+    unigram = Counter(words)
+    bigram = defaultdict(Counter)
+    trigram = defaultdict(Counter)
+
+    # Build bigram model
+    for i in range(len(words) - 1):
+        current_word = words[i]
+        next_word = words[i + 1]
+        bigram[current_word][next_word] += 1
+
+    # Build trigram model
+    for i in range(len(words) - 2):
+        context = (words[i], words[i + 1])
+        next_word = words[i + 2]
+        trigram[context][next_word] += 1
+
+    # Calculate probabilities
+    def get_probabilities(model, is_unigram=False):
+
+        if is_unigram:
+            total = sum(model.values())
+            return {
+                word: count / total
+                for word, count in model.items()
+            }
+
+        else:
+            result = {}
+
+            for context, next_words in model.items():
+                total = sum(next_words.values())
+
+                result[context] = {
+                    word: count / total
+                    for word, count in next_words.items()
+                }
+
+            return result
+
+    # Package results
+    return {
+        'unigram': {
+            'counts': unigram,
+            'probabilities': get_probabilities(unigram, True)
+        },
+
+        'bigram': {
+            'counts': dict(bigram),
+            'probabilities': get_probabilities(bigram)
+        },
+
+        'trigram': {
+            'counts': dict(trigram),
+            'probabilities': get_probabilities(trigram)
+        }
+    }
+
+
+# Example usage
+if __name__ == "__main__":
+
+    sample_text = "the quick brown fox jumps over the lazy dog the fox was quick"
+
+    models = build_ngram_models(sample_text)
+
+    # Display top unigrams
+    print("Top unigrams:")
+
+    for word, count in models['unigram']['counts'].most_common(3):
+        prob = models['unigram']['probabilities'][word]
+        print(f"'{word}': count={count}, probability={prob:.3f}")
+
+    # Display example bigrams
+    print("\nExample bigrams:")
+
+    for context in ['the', 'fox']:
+        if context in models['bigram']['counts']:
+            print(f"After '{context}':")
+
+            for next_word, count in models['bigram']['counts'][context].most_common(2):
+                prob = models['bigram']['probabilities'][context][next_word]
+                print(f"  '{next_word}': count={count}, probability={prob:.3f}")
+
+    # Display example trigrams
+    print("\nExample trigrams:")
+
+    sample_context = ('the', 'fox')
+
+    if sample_context in models['trigram']['counts']:
+        print(f"After '{sample_context[0]} {sample_context[1]}':")
+
+        for next_word, count in models['trigram']['counts'][sample_context].most_common(2):
+            prob = models['trigram']['probabilities'][sample_context][next_word]
+            print(f"  '{next_word}': count={count}, probability={prob:.3f}")
